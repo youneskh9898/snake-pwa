@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>Generate Icons</title><style>body{font-family:sans-serif;padding:2rem;text-align:center}canvas{border:1px solid #ccc;margin:1rem}button{padding:1rem 2rem;font-size:1.2rem;margin:.5rem;cursor:pointer}</style></head>
+<body>
+<h1>Generate PNG Icons</h1>
+<p>Click each button, then right-click the canvas → "Save image as..."</p>
+<canvas id="c192" width="192" height="192"></canvas><br>
+<button onclick="draw(192)">Generate 192×192</button>
+<button onclick="save('c192','icon-192.png')">Save 192×192</button>
+<br><br>
+<canvas id="c512" width="512" height="512"></canvas><br>
+<button onclick="draw(512)">Generate 512×512</button>
+<button onclick="save('c512','icon-512.png')">Save 512×512</button>
+<script>
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0d1117"/><stop offset="100%" stop-color="#010409"/></linearGradient><linearGradient id="snake" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#58a6ff"/><stop offset="50%" stop-color="#a371f7"/><stop offset="100%" stop-color="#f78166"/></linearGradient><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="512" height="512" rx="96" fill="url(#bg)"/><path d="M120 256 Q180 256 180 196 Q180 136 240 136 Q300 136 300 196 Q300 256 360 256 Q420 256 420 316 Q420 376 360 376 Q300 376 300 316 Q300 256 240 256 Q180 256 180 316 Q180 376 120 376" fill="none" stroke="url(#snake)" stroke-width="48" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/><circle cx="360" cy="256" r="18" fill="#fff"/><circle cx="370" cy="248" r="7" fill="#0d1117"/></svg>`;
+const img = new Image();
+img.src = 'data:image/svg+xml;base64,' + btoa(svg);
+img.onload = () => draw(192);
+function draw(size) {
+  const c = document.getElementById('c'+size);
+  c.width = c.height = size;
+  c.getContext('2d').drawImage(img, 0, 0, size, size);
+}
+function save(id, name) {
+  const c = document.getElementById(id);
+  const a = document.createElement('a');
+  a.href = c.toDataURL('image/png');
+  a.download = name;
+  a.click();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "Snake",
+  "short_name": "Snake",
+  "description": "Smooth touch-controlled Snake game with neon graphics",
+  "start_url": "snake.html",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#010409",
+  "theme_color": "#0d1117",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["games", "entertainment"],
+  "screenshots": [],
+  "shortcuts": []
+}
